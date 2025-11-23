@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Agendamento</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">Agenda</div>
+                <nav>
+                    <ul>
+                        <li><a href="#" class="nav-link active" data-page="dashboard">Dashboard</a></li>
+                        <li><a href="#" class="nav-link" data-page="agendamentos">Agendamentos</a></li>
+                        <li><a href="#" class="nav-link" data-page="novo-agendamento">Novo Agendamento</a></li>
+                        <li><a href="#" class="nav-link" data-page="faturamento">Faturamento</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+    
+    <div class="container">
+        <div id="dashboard" class="page active">
+            <h1>Dashboard</h1>
+            
+            <div class="summary">
+                <div class="summary-item">
+                    <div class="summary-value" id="total-agendamentos">0</div>
+                    <div class="summary-label">Total de Agendamentos</div>
+                </div>
+                <div class="summary-item">
+                    <div class="summary-value" id="agendamentos-hoje">0</div>
+                    <div class="summary-label">Agendamentos Hoje</div>
+                </div>
+                <div class="summary-item">
+                    <div class="summary-value" id="faturamento-mensal">R$ 0,00</div>
+                    <div class="summary-label">Faturamento Mensal</div>
+                </div>
+                <div class="summary-item">
+                    <div class="summary-value" id="servicos-concluidos">0</div>
+                    <div class="summary-label">Serviços Concluídos</div>
+                </div>
+            </div>
+            
+            <h2>Agendamentos de Hoje</h2>
+            <div id="agendamentos-hoje-list"></div>
+        </div>
+        
+        <div id="agendamentos" class="page">
+            <h1>Agendamentos</h1>
+            
+            <div class="form-group">
+                <input type="text" id="filtro-agendamentos" placeholder="Filtrar agendamentos...">
+            </div>
+            
+            <table>
+                <thead>
+                    <tr>
+                        <th>Cliente</th>
+                        <th>Data</th>
+                        <th>Serviço</th>
+                        <th>Status</th>
+                        <th>Pagamento</th>
+                        <th>Ações</th>
+                    </tr>
+                </thead>
+                <tbody id="lista-agendamentos"></tbody>
+            </table>
+        </div>
+        
+        <div id="novo-agendamento" class="page">
+            <h1>Novo Agendamento</h1>
+            
+            <form id="form-agendamento">
+                <div class="form-group">
+                    <label for="nome-cliente">Nome do Cliente *</label>
+                    <input type="text" id="nome-cliente" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="endereco-cliente">Endereço Completo *</label>
+                    <textarea id="endereco-cliente" rows="3" required></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="tipo-servico">Tipo de Serviço</label>
+                    <input type="text" id="tipo-servico" placeholder="Ex: Instalação de chuveiro">
+                </div>
+                
+                <div class="form-group">
+                    <label for="data-agendamento">Data *</label>
+                    <input type="date" id="data-agendamento" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="hora-agendamento">Hora *</label>
+                    <input type="time" id="hora-agendamento" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="preco-servico">Preço do Serviço (R$)</label>
+                    <input type="number" id="preco-servico" min="0" step="0.01">
+                </div>
+                
+                <button type="submit" class="btn-success">Salvar Agendamento</button>
+            </form>
+        </div>
+        
+        <div id="faturamento" class="page">
+            <h1>Faturamento</h1>
+            
+            <div class="summary">
+                <div class="summary-item">
+                    <div class="summary-value" id="total-faturado">R$ 0,00</div>
+                    <div class="summary-label">Total Faturado</div>
+                </div>
+                <div class="summary-item">
+                    <div class="summary-value" id="servicos-realizados">0</div>
+                    <div class="summary-label">Serviços Realizados</div>
+                </div>
+                <div class="summary-item">
+                    <div class="summary-value" id="pagamentos-pendentes">R$ 0,00</div>
+                    <div class="summary-label">Pagamentos Pendentes</div>
+                </div>
+            </div>
+            
+            <h2>Detalhamento por Mês</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Mês</th>
+                        <th>Serviços Realizados</th>
+                        <th>Total Faturado</th>
+                    </tr>
+                </thead>
+                <tbody id="detalhe-faturamento"></tbody>
+            </table>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
